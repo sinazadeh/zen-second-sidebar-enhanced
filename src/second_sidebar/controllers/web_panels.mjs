@@ -339,13 +339,16 @@ export class WebPanelsController {
    * its event; the others have their own handlers in #setupListeners.
    */
   #bindFields() {
+    const updateToolbar = (panel) => {
+      if (panel.isActive()) {
+        SidebarControllers.sidebarToolbarCollapser.updateVisibility(panel);
+      }
+    };
     // Follow-ups to applying some of them.
     const onChanged = {
       title: (webPanelController) => webPanelController.updateTitle(),
-      hideToolbar: (_webPanelController, { hideToolbar }) =>
-        hideToolbar
-          ? SidebarControllers.sidebarController.collapseToolbar()
-          : SidebarControllers.sidebarController.uncollapseToolbar(),
+      hideToolbar: updateToolbar,
+      showToolbarOnHover: updateToolbar,
       spaces: () => this.applySpaces(),
     };
     for (const [name, field] of Object.entries(WEB_PANEL_FIELDS)) {
@@ -824,9 +827,8 @@ export class WebPanelsController {
   loadSettingsAndState(webPanelsSettings, webPanelsState) {
     console.log("Loading web panels...");
 
-    // We need to display web panels window for a while to initialize it and
-    // load startup web panels
-    SidebarElements.sidebarBox.show();
+    // Keep the nested window laid out for delayed startup without taking focus.
+    SidebarElements.sidebarBox.setAttribute("sb2-initializing", true);
     SidebarElements.webPanelsBrowser.init();
 
     SidebarElements.webPanelsBrowser.waitInitialization(() => {
@@ -852,10 +854,13 @@ export class WebPanelsController {
         );
         this.add(webPanelController);
       }
-      // Hide web panels window after initialization
-      SidebarElements.sidebarBox.hide();
+      SidebarElements.sidebarBox.hide().removeAttribute("sb2-initializing");
       // Now, and whenever Zen's active space or spaces change.
       ZenSpacesWrapper.listen(() => this.#onSpacesChanged());
+      // Restored panel buttons can change the launcher's collapsed width.
+      if (SidebarElements.sidebarMain.hasAttribute("sb2-collapsed")) {
+        SidebarControllers.sidebarMainController.collapse();
+      }
     });
   }
 

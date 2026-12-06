@@ -49,12 +49,14 @@ test("WebPanelSettings round-trips, including nested geometry", () => {
     zoom: 1.2,
     unloadAfterInactivity: 60000,
     reloadOnUrlChange: true,
+    showToolbarOnHover: false,
     floatingGeometry: { anchor: "topleft", width: "420px" },
     pinnedGeometry: { width: "350px" },
   });
   const object = original.toObject();
 
   assert.equal(object.floatingGeometry.anchor, "topleft");
+  assert.equal(object.showToolbarOnHover, false);
   assert.equal(object.floatingGeometry.width, "420px");
   assert.equal(object.pinnedGeometry.width, "350px");
   assert.deepEqual(
@@ -70,6 +72,7 @@ test("WebPanelSettings defaults missing fields from the sidebar position", () =>
   });
   assert.equal(settings.userContextId, DEFAULT_USER_CONTEXT_ID);
   assert.equal(settings.dynamicTitle, true);
+  assert.equal(settings.showToolbarOnHover, true);
   assert.equal(settings.temporary, false);
   assert.equal(settings.floatingGeometry.left, OFFSET);
   assert.equal(settings.floatingGeometry.right, "unset");

@@ -13,8 +13,7 @@ export const SIDEBAR_BOX_CSS = `
     }
   }
 
-  #browser:has(#sb2-box[pinned="false"]),
-  #zen-tabbox-wrapper:has(#sb2-box[pinned="false"]) {
+  :is(#browser, #zen-tabbox-wrapper):has(#sb2-box:is([pinned="false"], [sb2-initializing])) {
     #sb2-box-area {
       position: absolute;
       pointer-events: none;
@@ -42,6 +41,11 @@ export const SIDEBAR_BOX_CSS = `
     width: 400px;
     height: 100%;
     box-sizing: border-box;
+
+    &[sb2-initializing] {
+      /* Keep layout active while suppressing paint and focus, like an inactive tab. */
+      -moz-subtree-hidden-only-visually: 1;
+    }
 
     &[pinned="true"] {
       position: relative;

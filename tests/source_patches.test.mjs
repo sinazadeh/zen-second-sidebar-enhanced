@@ -47,9 +47,9 @@ test("CustomizeMode patches all apply to a matching source", () => {
   assert.deepEqual(unmatched, []);
   assert.match(source, /let place = getPlaceForItem\(node\)/);
   assert.match(source, /browser\.hidden = false/);
-  // Rewritten to window.CustomizableUI, except for removeListener and the
+  // Rewritten to globalThis.CustomizableUI, except for removeListener and the
   // import specifier.
-  assert.match(source, /window\.CustomizableUI\.addListener\(this\)/);
+  assert.match(source, /globalThis\.CustomizableUI\.addListener\(this\)/);
   assert.match(source, /^ {4}CustomizableUI\.removeListener\(this\)/m);
   assert.match(source, /customizableui\/CustomizableUI\.sys\.mjs/);
   assert.match(source, /function getPlaceForItem\(aElement\)/);

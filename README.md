@@ -11,7 +11,7 @@
 > - [Backup](#backup) of the sidebar settings and your web panels.
 > - [Sine](https://github.com/CosmoCreeper/Sine) mod support (`theme.json`) alongside fx-autoconfig, and a Windows GPU compositing fix for blank panels.
 
-A Zen userChrome.js script that brings a second sidebar with web panels like in Vivaldi/Edge/Floorp but better.
+A userChrome.js script that adds a second sidebar to Zen and Firefox, with web panels like those in Vivaldi and Floorp.
 
 Everything you can do with web panels and the sidebar is listed under [Using it](#using-it) and [Settings](#settings). Changes in this fork are listed in the [changelog](CHANGELOG.md).
 
@@ -87,6 +87,8 @@ Each web panel has its own settings in **Edit web panel** (right-click its butto
 | Keyboard shortcut | Opens and closes this panel                                                                                                                                                                                                       |
 | CSS selector      | Shows only the part of the page that matches it                                                                                                                                                                                   |
 | Hide elements     | **Hide toolbar** • **Hide sound icon** • **Hide notification badge**                                                                                                                                                              |
+
+With **Hide toolbar** enabled, the toolbar appears when you hover at the top of the panel. Turn off **Show hidden toolbar on hover** to keep it hidden in both floating and pinned mode.
 
 ## Spaces
 

@@ -6,6 +6,20 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+### Added
+
+- Web panels with **Hide toolbar** enabled can now keep the toolbar hidden
+  when you hover at the top edge. Turn off **Show hidden toolbar on hover**
+  in **Edit web panel**.
+
+### Fixed
+
+- Opening a browser window keeps focus in the address bar while web panels
+  initialize.
+- Toolbar customization works with Firefox 160's CustomizeMode changes.
+- On Linux with Firefox's Nova theme, the inline sidebar follows the window
+  colors with both horizontal and vertical tabs.
+
 ## [1.13.13] - 2026-11-26
 
 ### Fixed

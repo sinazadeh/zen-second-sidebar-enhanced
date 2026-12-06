@@ -32,6 +32,7 @@ export class WebPanelSettings {
    * @param {boolean} params.unloadOnClose
    * @param {number} params.unloadAfterInactivity
    * @param {boolean} params.hideToolbar
+   * @param {boolean} params.showToolbarOnHover
    * @param {string} params.userContextId
    * @param {number} params.periodicReload
    * @param {boolean} params.reloadOnUrlChange
@@ -67,6 +68,7 @@ export class WebPanelSettings {
       unloadOnClose = false,
       unloadAfterInactivity = 0,
       hideToolbar = false,
+      showToolbarOnHover = true,
       userContextId = ScriptSecurityManagerWrapper.DEFAULT_USER_CONTEXT_ID,
       periodicReload = 0,
       reloadOnUrlChange = false,
@@ -106,6 +108,7 @@ export class WebPanelSettings {
     this.unloadOnClose = unloadOnClose;
     this.unloadAfterInactivity = unloadAfterInactivity;
     this.hideToolbar = hideToolbar;
+    this.showToolbarOnHover = showToolbarOnHover;
     this.userContextId = userContextId;
     this.periodicReload = periodicReload;
     this.reloadOnUrlChange = reloadOnUrlChange;

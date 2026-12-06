@@ -34,9 +34,10 @@ export const CUSTOMIZE_MODE_PATCHES = [
     all: true,
   },
   {
-    description: "use the window's own CustomizableUI",
+    description:
+      "use the global CustomizableUI even when a local window shadows it",
     search: /([^/])(CustomizableUI)(\.)/gm,
-    replacement: "$1window.$2$3",
+    replacement: "$1globalThis.$2$3",
   },
   {
     description:
@@ -46,7 +47,7 @@ export const CUSTOMIZE_MODE_PATCHES = [
   },
   {
     description: "call removeListener on the module's own CustomizableUI",
-    search: "window.CustomizableUI.removeListener",
+    search: "globalThis.CustomizableUI.removeListener",
     replacement: "CustomizableUI.removeListener",
   },
 ];

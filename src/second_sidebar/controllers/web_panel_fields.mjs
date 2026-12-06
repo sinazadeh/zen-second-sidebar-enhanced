@@ -129,6 +129,11 @@ export const WEB_PANEL_FIELDS = {
     values: ["hideToolbar"],
     setter: "setHideToolbar",
   },
+  showToolbarOnHover: {
+    event: "EDIT_WEB_PANEL_SHOW_TOOLBAR_ON_HOVER",
+    values: ["showToolbarOnHover"],
+    setter: "setShowToolbarOnHover",
+  },
   hideSoundIcon: {
     event: "EDIT_WEB_PANEL_HIDE_SOUND_ICON",
     values: ["hideSoundIcon"],
