@@ -6,6 +6,8 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-06
+
 ### Added
 
 - Web panels with **Hide toolbar** enabled can now keep the toolbar hidden
