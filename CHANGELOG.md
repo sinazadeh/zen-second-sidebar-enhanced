@@ -6,6 +6,12 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-08
+
+### Changed
+
+- Updated the fixed web-panel user agents: Firefox 159 → 161.
+
 ## [1.14.0] - 2026-12-06
 
 ### Added
