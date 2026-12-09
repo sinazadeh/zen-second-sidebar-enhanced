@@ -73,6 +73,7 @@ export class SettingsPageController {
       readBackup: (data) => this.readBackup(data),
       restoreBackup: (data, parts) => this.restoreBackup(data, parts),
       restart: () => AppStartupWrapper.restart(),
+      clearStartupCacheAndRestart: () => AppStartupWrapper.restart(true),
     });
   }
 

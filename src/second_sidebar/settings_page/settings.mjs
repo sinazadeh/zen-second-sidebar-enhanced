@@ -759,6 +759,17 @@ backupFile.addEventListener("change", () => {
     importBackup(file);
   }
 });
+const clearStartupCache = document.getElementById("clear-startup-cache");
+clearStartupCache.disabled = !sidebar();
+clearStartupCache.addEventListener("click", () => {
+  if (
+    window.confirm(
+      "Clear the startup cache and restart the browser now? Your tabs are restored on the next start.",
+    )
+  ) {
+    sidebar()?.clearStartupCacheAndRestart();
+  }
+});
 document
   .getElementById("restart")
   .addEventListener("click", () => sidebar()?.restart());

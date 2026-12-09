@@ -112,9 +112,8 @@ async function inspectViewport(browser, baseUrl, testCase) {
       `${testCase.name}: support links are incomplete`,
     );
     assert(
-      (await page.locator(".startup-cache-note a").getAttribute("href")) ===
-        "about:support",
-      `${testCase.name}: startup-cache link is incorrect`,
+      (await page.locator("#clear-startup-cache").count()) === 1,
+      `${testCase.name}: startup-cache button is missing`,
     );
 
     const overflow = await page.evaluate(

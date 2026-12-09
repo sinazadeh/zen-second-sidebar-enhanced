@@ -37,7 +37,8 @@ Pick whichever loader you already use (or prefer) — both install the exact sam
 5. Restart the browser.
 
 After each Second Sidebar update, clearing the startup cache is recommended so
-Zen does not keep running cached script modules from the previous version.
+Zen does not keep running cached script modules from the previous version. Use
+**Clear startup cache…** on the settings page (it restarts the browser).
 
 ### fx-autoconfig (manual)
 

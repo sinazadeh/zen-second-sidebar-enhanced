@@ -150,8 +150,11 @@ test("the settings page recommends clearing the startup cache after updates", as
     html,
     /class="startup-cache-note"[\s\S]*clear the startup cache after each update/,
   );
-  assert.match(html, /href="about:support"/);
-  assert.match(controller, /SUPPORT_URLS = new Set\(\[\s*"about:support"/);
+  assert.match(html, /id="clear-startup-cache"/);
+  assert.match(
+    controller,
+    /clearStartupCacheAndRestart: \(\) =>\s*AppStartupWrapper\.restart\(true\)/,
+  );
   const note = css.match(/\.intro \.startup-cache-note \{[^}]*\}/)?.[0] ?? "";
   assert.doesNotMatch(note, /--warning-text/);
 });

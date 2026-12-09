@@ -6,6 +6,14 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-09
+
+### Added
+
+- The settings page's startup-cache reminder now has a **Clear startup cache…**
+  button that clears it and restarts the browser, so you no longer need
+  `about:support`.
+
 ## [1.14.1] - 2026-12-09
 
 ### Fixed
