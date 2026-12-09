@@ -10,6 +10,7 @@ import { SIDEBAR_FIELD_EVENTS, VISIBILITY_FIELDS } from "./sidebar_fields.mjs";
 import { SidebarControllers } from "../sidebar_controllers.mjs";
 import { SidebarElements } from "../sidebar_elements.mjs";
 import { isValidSidebarSettingValue } from "../settings/sidebar_validation.mjs";
+import { restoreWebPanelPlacements } from "./web_panel_placements.mjs";
 import { WebPanelsSettings } from "../settings/web_panels_settings.mjs";
 import { WindowWrapper } from "../wrappers/window.mjs";
 
@@ -272,20 +273,24 @@ export class SettingsPageController {
    * with one that can't be imported.
    *
    * @param {object} data the file's contents, parsed
-   * @returns {{sidebar: boolean, webPanels: number?, invalidSettings: string[]}}
-   *   whether it has sidebar settings, how many web panels (null for none
-   *   at all), and the settings with a value that will be reset
+   * @returns {{sidebar: boolean, webPanels: number?, invalidSettings: string[], skippedExtensionPanels: number}}
+   *   restorable parts and counts, and settings that will be reset
    */
   readBackup(data) {
-    const { sidebarSettings, webPanelsSettings, invalidSettings } =
-      parseSettingsExport(
-        data,
-        SidebarControllers.sidebarController.dumpSettings(),
-      );
+    const {
+      sidebarSettings,
+      webPanelsSettings,
+      invalidSettings,
+      skippedExtensionPanels,
+    } = parseSettingsExport(
+      data,
+      SidebarControllers.sidebarController.dumpSettings(),
+    );
     return {
       sidebar: sidebarSettings !== null,
-      webPanels: webPanelsSettings?.webPanels.length ?? null,
+      webPanels: webPanelsSettings?.persistentWebPanels.length ?? null,
       invalidSettings,
+      skippedExtensionPanels,
     };
   }
 
@@ -302,7 +307,7 @@ export class SettingsPageController {
    *
    * @param {object} data the file's contents, parsed
    * @param {BackupParts} parts what to restore of what it has
-   * @returns {Promise<string[]>} the settings whose value was reset
+   * @returns {Promise<string[]?>} the settings whose value was reset, or null if nothing was restored
    */
   async restoreBackup(data, { sidebar, webPanels }) {
     const chosen = { ...data };
@@ -315,8 +320,17 @@ export class SettingsPageController {
         SidebarControllers.sidebarController.dumpSettings(),
       );
 
+    if (!sidebarSettings && !webPanelsSettings) return null;
     sendEvents(SidebarEvents.SUSPEND_SETTINGS_SAVES);
-    await webPanelsSettings?.save();
+    if (webPanelsSettings) {
+      await webPanelsSettings.save();
+      restoreWebPanelPlacements(
+        webPanelsSettings.persistentWebPanels,
+        SidebarElements.sidebarMain.id,
+        sidebarSettings?.newWebPanelPosition ??
+          SidebarControllers.webPanelNewController.getNewWebPanelPosition(),
+      );
+    }
     sidebarSettings?.save();
     return invalidSettings;
   }

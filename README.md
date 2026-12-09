@@ -174,7 +174,9 @@ The panel reloads when you change it. The **More** menu in the panel's toolbar h
 The settings page's **Backup** card saves your settings to a JSON file and restores them from one.
 
 - **Export…** asks what to save: the **sidebar settings** (everything on the settings page, keyboard shortcuts included), your **web panels** (each with its own settings, in the order of their buttons), or both.
-- **Import…** checks the file, shows what's in it and asks what to restore. Restoring web panels replaces all of yours with the backup's; restoring only the sidebar settings leaves your panels as they are.
+- **Import…** checks the file, shows what's in it and asks what to restore. Restoring web panels replaces all of yours with the backup's. Missing buttons return to the sidebar in backup order. Buttons you've already placed keep their positions, including on other toolbars. Restoring only the sidebar settings leaves your panels as they are.
+
+If an extension panel's saved address is unavailable in this profile, import skips that panel and restores the others. If every panel is skipped, you keep your current panels. An extension installed in another profile can have a different internal UUID. Use **New Web Panel → Preset** to add it with its current address.
 
 A backup covers configuration only, not per-panel state like the last-opened URL. Imported settings take effect when the browser restarts (the page offers **Restart now**). Until then, other changes to the sidebar or web panels aren't saved, so they can't overwrite the import. Backups made by older versions import as they are; older versions can import a backup only if it has both parts.
 

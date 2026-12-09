@@ -108,6 +108,11 @@ export class CustomizableUIWrapper {
     return CustomizableUI.getPlacementOfWidget(id);
   }
 
+  /** Includes unregistered widgets and areas when restoring a backup. */
+  static getSavedPlacementOfWidget(id) {
+    return CustomizableUI.getPlacementOfWidget(id, false, true);
+  }
+
   /**
    * Moves a widget in its area, in every window, and saves the new order.
    *

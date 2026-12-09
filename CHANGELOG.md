@@ -6,6 +6,17 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-09
+
+### Fixed
+
+- Importing web panels now restores their missing sidebar buttons. If you
+  imported a backup and only the **+** button appeared, import its **Web panels**
+  again and restart the browser.
+- Backup import skips panels whose extension address is unavailable in the
+  current profile and shows how many it skipped. If every panel is skipped,
+  the current panel list is kept.
+
 ## [1.14.0] - 2026-12-06
 
 ### Added

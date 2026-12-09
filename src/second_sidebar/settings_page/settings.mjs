@@ -667,6 +667,15 @@ async function importBackup(file) {
   const { invalidSettings } = contents;
   let note =
     "They apply after the browser restarts. Until then, changes to the sidebar and web panels aren't saved.";
+  if (contents.skippedExtensionPanels) {
+    const skipped = plural(contents.skippedExtensionPanels, "extension panel");
+    const message = `Skipping ${skipped} with unavailable extension addresses in this profile.`;
+    if (!contents.sidebar && contents.webPanels === null) {
+      setStatus("backup-status", `${message} Your current panels were kept.`);
+      return;
+    }
+    note = `${message} ${note}`;
+  }
   if (invalidSettings.length > 0) {
     console.warn(
       "Second Sidebar: the backup has settings with invalid values, which get their defaults:",
@@ -700,7 +709,13 @@ async function importBackup(file) {
     return;
   }
   try {
-    await api.restoreBackup(data, parts);
+    if ((await api.restoreBackup(data, parts)) === null) {
+      setStatus(
+        "backup-status",
+        "No available panels to restore. Your current panels were kept.",
+      );
+      return;
+    }
   } catch (error) {
     console.error("Second Sidebar: failed to import settings", error);
     setStatus(
@@ -710,10 +725,7 @@ async function importBackup(file) {
     );
     return;
   }
-  setStatus(
-    "backup-status",
-    `Imported ${describeParts(parts, contents.webPanels ?? 0)} from ${file.name}.`,
-  );
+  setStatus("backup-status", `Import complete from ${file.name}.`);
   document.getElementById("restart-banner").hidden = false;
 }
 

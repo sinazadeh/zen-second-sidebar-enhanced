@@ -11,6 +11,8 @@ const { WebPanelSettings } =
   await import("../src/second_sidebar/settings/web_panel_settings.mjs");
 const { WebPanelsSettings } =
   await import("../src/second_sidebar/settings/web_panels_settings.mjs");
+const { WebExtensionPolicyWrapper } =
+  await import("../src/second_sidebar/wrappers/web_extension_policy.mjs");
 
 const OFFSET = "var(--space-small)";
 
@@ -86,6 +88,44 @@ test("an export without a version (older format) is accepted", () => {
   const data = makeExport();
   delete data.version;
   assert.equal(parseSettingsExport(data).webPanelsSettings.webPanels.length, 2);
+});
+
+test("import skips unavailable extension panels and keeps the other panels in order", (t) => {
+  t.mock.method(WebExtensionPolicyWrapper, "getByHostname", (host) =>
+    host === "installed" ? { id: "addon@example.org" } : null,
+  );
+  const urls = [
+    "https://example.org/",
+    "moz-extension://uninstalled/popup.html",
+    "moz-extension://installed/popup.html#vault",
+    "about:blank",
+    "moz-extension://",
+  ];
+  const input = { webPanels: urls.map((url, i) => ({ uuid: String(i), url })) };
+  const { webPanelsSettings, skippedExtensionPanels } =
+    parseSettingsExport(input);
+  assert.equal(skippedExtensionPanels, 2);
+  assert.deepEqual(
+    webPanelsSettings.persistentWebPanels.map((p) => p.url),
+    [urls[0], urls[2], urls[3]],
+  );
+  assert.equal(input.webPanels.length, 5);
+});
+
+test("all extensions skipped preserves panels while allowing sidebar settings to import", (t) => {
+  t.mock.method(WebExtensionPolicyWrapper, "getByHostname", () => null);
+  const parsed = parseSettingsExport({
+    sidebarSettings: { position: "left" },
+    webPanels: [{ uuid: "missing", url: "moz-extension://missing/page.html" }],
+  });
+  assert.equal(parsed.skippedExtensionPanels, 1);
+  assert.equal(parsed.webPanelsSettings, null);
+  assert.equal(parsed.sidebarSettings.position, "left");
+  // An intentionally empty backup still restores an empty panel list.
+  assert.deepEqual(
+    parseSettingsExport({ webPanels: [] }).webPanelsSettings.webPanels,
+    [],
+  );
 });
 
 test("files that aren't settings exports are rejected", () => {

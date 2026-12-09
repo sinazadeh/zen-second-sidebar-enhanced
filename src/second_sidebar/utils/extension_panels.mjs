@@ -3,6 +3,19 @@ import { WebExtensionPolicyWrapper } from "../wrappers/web_extension_policy.mjs"
 const PREFERRED_ICON_SIZE = 32;
 
 /**
+ * An extension URL in a backup belongs to the profile that exported it.
+ * Check its host locally without requesting the page or checking website URLs.
+ *
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isUnavailableExtensionPanel(url) {
+  if (!/^\s*moz-extension:/i.test(url)) return false;
+  const host = URL.parse(url)?.hostname;
+  return !host || !WebExtensionPolicyWrapper.getByHostname(host);
+}
+
+/**
  * @typedef {Object} ExtensionSidebarPanel
  * @property {string} id The extension's id.
  * @property {string} name

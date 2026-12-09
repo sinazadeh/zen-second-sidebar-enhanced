@@ -6,6 +6,7 @@ import {
 import { SidebarSettings } from "./sidebar_settings.mjs";
 import { WebPanelSettings } from "./web_panel_settings.mjs";
 import { WebPanelsSettings } from "./web_panels_settings.mjs";
+import { isUnavailableExtensionPanel } from "../utils/extension_panels.mjs";
 
 // Bump when the exported shape changes in a way old exports can't just be
 // read as (a field renamed or repurposed, not just a new optional field -
@@ -54,8 +55,8 @@ export function buildSettingsExport(sidebarSettings, webPanelsSettings) {
  * @param {SidebarSettings?} [sidebarSettingsInEffect] For a file without
  *   sidebar settings: the ones its web panels will be used with, whose
  *   position and floating offset give the panels' defaults.
- * @returns {{sidebarSettings: SidebarSettings?, webPanelsSettings: WebPanelsSettings?, invalidSettings: string[]}}
- *   null for a part the file leaves out
+ * @returns {{sidebarSettings: SidebarSettings?, webPanelsSettings: WebPanelsSettings?, invalidSettings: string[], skippedExtensionPanels: number}}
+ *   null for a part the file leaves out or whose panels were all skipped
  */
 export function parseSettingsExport(data, sidebarSettingsInEffect = null) {
   const hasSidebarSettings = isPlainObject(data) && "sidebarSettings" in data;
@@ -79,21 +80,21 @@ export function parseSettingsExport(data, sidebarSettingsInEffect = null) {
         validSidebarSettings(data.sidebarSettings, invalidSettings),
       )
     : null;
-  const webPanelsSettings = hasWebPanels
+  const panels = hasWebPanels
     ? parseWebPanels(
         data.webPanels,
         sidebarSettings ?? sidebarSettingsInEffect ?? new SidebarSettings({}),
         invalidSettings,
       )
-    : null;
-  return { sidebarSettings, webPanelsSettings, invalidSettings };
+    : { webPanelsSettings: null, skippedExtensionPanels: 0 };
+  return { sidebarSettings, ...panels, invalidSettings };
 }
 
 /**
  * @param {Array} webPanels an export's `webPanels`
  * @param {SidebarSettings} sidebarSettings the ones they'll be used with
  * @param {string[]} invalidSettings
- * @returns {WebPanelsSettings}
+ * @returns {{webPanelsSettings: WebPanelsSettings?, skippedExtensionPanels: number}}
  */
 function parseWebPanels(webPanels, sidebarSettings, invalidSettings) {
   const uuids = new Set();
@@ -122,8 +123,14 @@ function parseWebPanels(webPanels, sidebarSettings, invalidSettings) {
     "",
     "",
   );
-  return new WebPanelsSettings(
-    webPanels.map((webPanel, index) =>
+  const available = [];
+  let skippedExtensionPanels = 0;
+  for (const [index, webPanel] of webPanels.entries()) {
+    if (isUnavailableExtensionPanel(webPanel.url)) {
+      skippedExtensionPanels++;
+      continue;
+    }
+    available.push(
       WebPanelSettings.fromObject(
         position,
         defaultFloatingOffsetCSS,
@@ -134,8 +141,17 @@ function parseWebPanels(webPanels, sidebarSettings, invalidSettings) {
           invalidSettings,
         ),
       ),
-    ),
-  );
+    );
+  }
+  const settings = new WebPanelsSettings(available);
+  // An explicitly empty backup can clear the panel list. A backup that
+  // became empty because this profile lacks the extensions should leave it alone.
+  const allSkipped =
+    skippedExtensionPanels > 0 && !settings.persistentWebPanels.length;
+  return {
+    webPanelsSettings: allSkipped ? null : settings,
+    skippedExtensionPanels,
+  };
 }
 
 /**
