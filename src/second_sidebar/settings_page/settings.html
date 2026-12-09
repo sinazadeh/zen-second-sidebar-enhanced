@@ -65,7 +65,7 @@
             />
           </svg>
           <p>It's recommended to clear the startup cache after each update.</p>
-          <button id="clear-startup-cache" class="link-button" type="button">
+          <button id="clear-startup-cache" class="button" type="button">
             Clear startup cache…
           </button>
         </div>
@@ -178,6 +178,25 @@
           <button value="cancel" class="button">Cancel</button>
           <button value="ok" class="button primary" id="backup-dialog-ok">
             OK
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="startup-cache-dialog"
+      class="dialog"
+      aria-describedby="startup-cache-dialog-text"
+    >
+      <form method="dialog">
+        <p id="startup-cache-dialog-text">
+          The browser will restart to clear its startup cache. Save your work
+          before continuing.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel" class="button">Cancel</button>
+          <button value="ok" class="button primary">
+            Clear cache and restart
           </button>
         </div>
       </form>

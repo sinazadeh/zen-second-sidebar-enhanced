@@ -761,12 +761,13 @@ backupFile.addEventListener("change", () => {
 });
 const clearStartupCache = document.getElementById("clear-startup-cache");
 clearStartupCache.disabled = !sidebar();
+const startupCacheDialog = document.getElementById("startup-cache-dialog");
 clearStartupCache.addEventListener("click", () => {
-  if (
-    window.confirm(
-      "Clear the startup cache and restart the browser now? Your tabs are restored on the next start.",
-    )
-  ) {
+  startupCacheDialog.returnValue = "";
+  startupCacheDialog.showModal();
+});
+startupCacheDialog.addEventListener("close", () => {
+  if (startupCacheDialog.returnValue === "ok") {
     sidebar()?.clearStartupCacheAndRestart();
   }
 });

@@ -6,6 +6,13 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-09
+
+### Changed
+
+- **Clear startup cache…** is now a button, and asks for confirmation in a
+  dialog on the page instead of the browser's prompt.
+
 ## [1.15.0] - 2026-12-09
 
 ### Added

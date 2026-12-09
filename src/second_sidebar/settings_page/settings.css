@@ -133,27 +133,18 @@ input {
   height: 16px;
   margin-top: 1px;
 }
-.startup-cache-note .link-button {
+.startup-cache-note .button {
+  align-self: center;
   margin-left: 16px;
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 5px 12px;
+  background: var(--card);
   color: var(--text);
   font: inherit;
   font-weight: 600;
-  cursor: pointer;
+  white-space: nowrap;
 }
-.startup-cache-note .link-button:hover:not(:disabled) {
-  text-decoration: underline;
-}
-.startup-cache-note .link-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.startup-cache-note .link-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+.startup-cache-note .button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--card) 85%, var(--text));
 }
 
 .support-link {
