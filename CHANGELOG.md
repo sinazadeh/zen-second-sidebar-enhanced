@@ -6,6 +6,13 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.15.2] - 2026-12-09
+
+### Fixed
+
+- The startup-cache note on the settings page lines its text and button up
+  and wraps on narrow windows.
+
 ## [1.15.1] - 2026-12-09
 
 ### Changed
