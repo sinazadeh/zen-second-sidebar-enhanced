@@ -45,7 +45,7 @@ test("Firefox Mobile follows the running browser's version", () => {
   );
   assert.equal(
     resolveUserAgent(FIREFOX_MOBILE_USER_AGENT, "", "unknown"),
-    "Mozilla/5.0 (Android 16; Mobile; rv:159.0) Gecko/159.0 Firefox/159.0",
+    "Mozilla/5.0 (Android 16; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0",
   );
 });
 
@@ -64,7 +64,7 @@ test("the fixed device presets use the current browser versions", () => {
   );
   assert.equal(
     iphone,
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
   );
 });
 

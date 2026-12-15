@@ -45,12 +45,12 @@ const PRESETS = [
     label: "iPhone",
     // Safari reduces the iOS version token independently of the real OS.
     build: () =>
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1",
   },
 ];
 
 // Used if the browser's version can't be read.
-const FALLBACK_GECKO_VERSION = 159;
+const FALLBACK_GECKO_VERSION = 162;
 
 /**
  * Every choice for the "User Agent" setting, in menu order.
