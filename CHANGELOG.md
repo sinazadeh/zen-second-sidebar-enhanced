@@ -6,6 +6,22 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-18
+
+### Added
+
+- In Zen's compact mode, the second sidebar now attaches to Zen's own sidebar:
+  it hides when Zen hides its sidebar and shows with it, and appears next to
+  it over the page instead of staying behind or under it. Under **Sidebar
+  settings → Zen compact mode** you can turn this off, attach only on the same
+  side or on either side, let Zen's sidebar replace auto-hide, and hide the
+  open web panel with the sidebar.
+
+### Fixed
+
+- In compact mode, the sidebar no longer sits under Zen's floating sidebar when
+  it shows, and no longer leaves a gap while Zen's sidebar is hidden.
+
 ## [1.15.2] - 2026-12-09
 
 ### Fixed

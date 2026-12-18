@@ -33,6 +33,10 @@ export class SidebarSettings {
    * @param {boolean} params.showOpenInSidebarItems
    * @param {boolean} params.showPreviewInSidebarItems
    * @param {string} params.linkClickModifier
+   * @param {boolean} params.zenCompactAttach
+   * @param {string} params.zenCompactAttachSide "same" or "any"
+   * @param {boolean} params.zenCompactAttachAutoHide
+   * @param {boolean} params.zenCompactAttachPanel
    */
   constructor({
     position = "right",
@@ -62,6 +66,10 @@ export class SidebarSettings {
     showOpenInSidebarItems = true,
     showPreviewInSidebarItems = true,
     linkClickModifier = "altshift",
+    zenCompactAttach = true,
+    zenCompactAttachSide = "same",
+    zenCompactAttachAutoHide = true,
+    zenCompactAttachPanel = false,
   }) {
     this.position = position;
     this.padding = padding;
@@ -90,6 +98,10 @@ export class SidebarSettings {
     this.showOpenInSidebarItems = showOpenInSidebarItems;
     this.showPreviewInSidebarItems = showPreviewInSidebarItems;
     this.linkClickModifier = linkClickModifier;
+    this.zenCompactAttach = zenCompactAttach;
+    this.zenCompactAttachSide = zenCompactAttachSide;
+    this.zenCompactAttachAutoHide = zenCompactAttachAutoHide;
+    this.zenCompactAttachPanel = zenCompactAttachPanel;
   }
 
   /**

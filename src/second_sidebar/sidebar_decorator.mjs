@@ -45,7 +45,10 @@ export class SidebarDecorator {
   }
 
   static #collapse() {
-    if (SidebarControllers.sidebarController.autoHideSidebar) {
+    if (
+      SidebarControllers.sidebarController.autoHideSidebar &&
+      !SidebarControllers.zenCompactSync.syncing
+    ) {
       SidebarControllers.sidebarMainController.collapse();
     }
   }

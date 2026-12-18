@@ -150,11 +150,11 @@ export const SIDEBAR_MAIN_CSS = `
       border-radius: var(--sb2-zen-radius);
     }
 
-    /* Zen keeps its compact sidebar outside #zen-tabbox-wrapper while it is
-       expanded. Reserve its measured width when both sidebars share an edge. */
+    /* In compact mode Zen floats its sidebar over the page while it shows.
+       Without attaching, sit next to it instead of under it, using the edge
+       the controller measured (--sb2-zen-sidebar-offset, ZenCompactSync). */
     &:is(
-      [zen-compact-mode="true"][zen-sidebar-expanded="true"],
-      [zen-compact-mode="true"]:has(
+      [sb2-zen-floating]:has(
           #navigator-toolbox:is(
               [zen-has-hover],
               [zen-user-show],
@@ -165,17 +165,13 @@ export const SIDEBAR_MAIN_CSS = `
               [zen-compact-mode-active]
             )
         ),
-      [zen-compact-mode="true"][zen-renaming-tab="true"]
-    ):not([zen-right-side="true"]) #sb2-wrapper[position="left"] #sb2-main {
-      margin-inline-start: calc(
-        var(--actual-zen-sidebar-width, var(--zen-sidebar-width, 0px)) +
-          var(--zen-element-separation, 6px)
-      );
+      [sb2-zen-floating][zen-renaming-tab="true"]
+    ):not([zen-right-side="true"]) #sb2-wrapper[position="left"] #sb2-main:not([sb2-zen-attached]) {
+      margin-inline-start: var(--sb2-zen-sidebar-offset, 0px);
     }
 
     &:is(
-      [zen-compact-mode="true"][zen-sidebar-expanded="true"],
-      [zen-compact-mode="true"]:has(
+      [sb2-zen-floating]:has(
           #navigator-toolbox:is(
               [zen-has-hover],
               [zen-user-show],
@@ -186,15 +182,36 @@ export const SIDEBAR_MAIN_CSS = `
               [zen-compact-mode-active]
             )
         ),
-      [zen-compact-mode="true"][zen-renaming-tab="true"]
-    )[zen-right-side="true"] #sb2-wrapper[position="right"] #sb2-main {
-      margin-inline-end: calc(
-        var(--actual-zen-sidebar-width, var(--zen-sidebar-width, 0px)) +
-          var(--zen-element-separation, 6px)
-      );
+      [sb2-zen-floating][zen-renaming-tab="true"]
+    )[zen-right-side="true"] #sb2-wrapper[position="right"] #sb2-main:not([sb2-zen-attached]) {
+      margin-inline-end: var(--sb2-zen-sidebar-offset, 0px);
     }
 
-    #sb2-main[overlay="true"] {
+    /* Attached to Zen's sidebar (ZenCompactSync): show over the page next to
+       it, as Zen's own floating sidebar does, so the page doesn't move. The
+       collapse margin still slides it out from behind Zen's sidebar. */
+    #sb2-main[sb2-zen-attached] {
+      position: absolute;
+      z-index: 9999;
+    }
+
+    #sb2-wrapper[position="left"] #sb2-main[sb2-zen-attached] {
+      left: 0;
+    }
+
+    #sb2-wrapper[position="right"] #sb2-main[sb2-zen-attached] {
+      right: 0;
+    }
+
+    &:not([zen-right-side="true"]) #sb2-wrapper[position="left"] #sb2-main[sb2-zen-attached] {
+      left: var(--sb2-zen-sidebar-offset, 0px);
+    }
+
+    &[zen-right-side="true"] #sb2-wrapper[position="right"] #sb2-main[sb2-zen-attached] {
+      right: var(--sb2-zen-sidebar-offset, 0px);
+    }
+
+    #sb2-main:is([overlay="true"], [sb2-zen-attached]) {
       background: var(--sb2-zen-overlay-surface);
       box-shadow:
         0 0 0 1px color-mix(in srgb, var(--toolbox-textcolor, currentColor) 12%, transparent),

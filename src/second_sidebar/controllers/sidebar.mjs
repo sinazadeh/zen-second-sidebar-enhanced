@@ -549,6 +549,7 @@ export class SidebarController {
     this.showOpenInSidebarItems = settings.showOpenInSidebarItems;
     this.showPreviewInSidebarItems = settings.showPreviewInSidebarItems;
     this.linkClickModifier = settings.linkClickModifier;
+    SidebarControllers.zenCompactSync.loadSettings(settings);
   }
 
   /**
@@ -590,6 +591,11 @@ export class SidebarController {
       showOpenInSidebarItems: this.showOpenInSidebarItems,
       showPreviewInSidebarItems: this.showPreviewInSidebarItems,
       linkClickModifier: this.linkClickModifier,
+      zenCompactAttach: SidebarControllers.zenCompactSync.attach,
+      zenCompactAttachSide: SidebarControllers.zenCompactSync.side,
+      zenCompactAttachAutoHide:
+        SidebarControllers.zenCompactSync.replaceAutoHide,
+      zenCompactAttachPanel: SidebarControllers.zenCompactSync.hidePanel,
     });
   }
 

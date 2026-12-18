@@ -47,7 +47,20 @@ both Zen Browser and standard Firefox, with the sidebar on either side.
   `#sb2-main`) is off. A collapsed `#sb2-main` is only slid out of the
   window, so `[sb2-collapsed]` hides it, or its shadow paints a strip along
   the edge.
-- **Zen surfaces**: the sidebar and a pinned panel are deliberately
+- **Zen compact mode**: Zen floats its sidebar (`#navigator-toolbox`,
+  `position: fixed`) over the page while compact mode shows it, and defines
+  `--zen-sidebar-width` only on that element, so nothing here can read it from
+  the root. `ZenCompactSync` (`controllers/zen_compact_sync.mjs`) mirrors
+  Zen's shown state (the attributes in its `sidebar.inc.css`) onto
+  `#sb2-main` through the normal collapse and uncollapse, publishes
+  `--sb2-zen-sidebar-offset` and `sb2-zen-floating` on the root, and sets
+  `sb2-zen-attached` on `#sb2-main`. An attached `#sb2-main` is absolutely
+  positioned beside Zen's panel at a high `z-index`, or the page's browser
+  would sit over it and it'd never get the pointer, and doesn't push the page.
+  Nested rules there must start from `&`: `:root:not(...)` inside
+  `:root:has(#zen-tabbox-wrapper)` never matches. Zen drops its sidebar when
+  the pointer leaves it, so the controller holds it while the pointer or a
+  sidebar popup is on `#sb2-main`. Each part is a setting (`zenCompactAttach*`).: the sidebar and a pinned panel are deliberately
   transparent (`--sb2-zen-surface`) so Zen's window background shows through,
   like Zen's own sidebar. A floating panel (`#sb2-box[pinned="false"]`) and
   the geometry hint sit over the page, so they get `--sb2-zen-floating-surface`

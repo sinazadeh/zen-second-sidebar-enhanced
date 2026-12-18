@@ -37,10 +37,11 @@ export class PreferencesWrapper {
   /**
    *
    * @param {string} pref
+   * @param {boolean} [defaultValue]
    * @returns {boolean}
    */
-  static getBoolPref(pref) {
-    return Services.prefs.getBoolPref(pref);
+  static getBoolPref(pref, defaultValue) {
+    return Services.prefs.getBoolPref(pref, defaultValue);
   }
 
   /**

@@ -111,6 +111,46 @@ export const SETTINGS_PAGE_SECTIONS = [
     ],
   },
   {
+    title: "Zen compact mode",
+    hint: "Keeps the sidebar attached to Zen's own sidebar: when compact mode hides Zen's sidebar, this one hides too, and it shows again with it.",
+    controls: [
+      {
+        field: "zenCompactAttach",
+        title: "Attach to Zen's sidebar",
+        text: "Show and hide this sidebar together with Zen's sidebar in compact mode.",
+        zenOnly: true,
+      },
+      {
+        field: "zenCompactAttachSide",
+        title: "Attach when on",
+        text: "Only attach when both sidebars are on the same side of the window, or even when they're on opposite sides.",
+        choices: [
+          ["same", "Same side", "Only when both sidebars are on the same side"],
+          ["any", "Either side", "Whichever side each sidebar is on"],
+        ],
+        zenOnly: true,
+        requires: [["zenCompactAttach", true]],
+        requiresText: "Turn on attaching to Zen's sidebar.",
+      },
+      {
+        field: "zenCompactAttachAutoHide",
+        title: "Replace auto-hide while attached",
+        text: "While compact mode is on, Zen's sidebar decides when this one shows. Turn it off to let Auto-hide sidebar keep control.",
+        zenOnly: true,
+        requires: [["zenCompactAttach", true]],
+        requiresText: "Turn on attaching to Zen's sidebar.",
+      },
+      {
+        field: "zenCompactAttachPanel",
+        title: "Hide the open panel too",
+        text: "Close the open web panel when the sidebar hides, and bring it back when the sidebar shows. Otherwise the panel stays open.",
+        zenOnly: true,
+        requires: [["zenCompactAttach", true]],
+        requiresText: "Turn on attaching to Zen's sidebar.",
+      },
+    ],
+  },
+  {
     title: "Web panel",
     controls: [
       {

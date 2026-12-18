@@ -17,12 +17,14 @@ import { WebPanelMoreController } from "./controllers/web_panel_more.mjs";
 import { WebPanelNewController } from "./controllers/web_panel_new.mjs";
 import { WebPanelTooltipController } from "./controllers/web_panel_tooltip.mjs";
 import { WebPanelsController } from "./controllers/web_panels.mjs";
+import { ZenCompactSync } from "./controllers/zen_compact_sync.mjs";
 
 export class SidebarControllers {
   static create() {
     this.sidebarMainController = new SidebarMainController();
     this.sidebarMainCollapser = new SidebarMainCollapser();
     this.sidebarController = new SidebarController();
+    this.zenCompactSync = new ZenCompactSync();
     this.settingsPageController = new SettingsPageController();
     this.sidebarGeometry = new SidebarGeometry();
     this.sidebarToolbarCollapser = new SidebarToolbarCollapser();

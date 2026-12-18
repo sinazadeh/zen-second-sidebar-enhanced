@@ -91,7 +91,10 @@ export class SidebarMainCollapser {
   }
 
   onSidebarCollapseButtonClick() {
-    if (SidebarControllers.sidebarController.autoHideSidebar) {
+    if (
+      SidebarControllers.sidebarController.autoHideSidebar ||
+      this.#followsZen()
+    ) {
       return;
     }
     if (this.collapsed()) {
@@ -112,10 +115,23 @@ export class SidebarMainCollapser {
   }
 
   /**
+   * Whether Zen's compact-mode sidebar decides when this one shows (see
+   * ZenCompactSync), instead of the mouse or the toolbar button.
+   *
+   * @returns {boolean}
+   */
+  #followsZen() {
+    return !!SidebarControllers.zenCompactSync?.syncing;
+  }
+
+  /**
    *
    * @param {MouseEvent} event
    */
   handleEvent(event) {
+    if (this.#followsZen() && !this.window.fullScreen) {
+      return;
+    }
     const window = new WindowWrapper();
     if (
       (!window.fullScreen &&

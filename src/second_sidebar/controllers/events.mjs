@@ -74,6 +74,12 @@ export const SidebarEvents = {
   EDIT_SIDEBAR_SHOW_PREVIEW_IN_SIDEBAR_ITEMS:
     "edit_sidebar_show_preview_in_sidebar_items",
   EDIT_SIDEBAR_LINK_CLICK_MODIFIER: "edit_sidebar_link_click_modifier",
+  EDIT_SIDEBAR_ZEN_COMPACT_ATTACH: "edit_sidebar_zen_compact_attach",
+  EDIT_SIDEBAR_ZEN_COMPACT_ATTACH_SIDE: "edit_sidebar_zen_compact_attach_side",
+  EDIT_SIDEBAR_ZEN_COMPACT_ATTACH_AUTO_HIDE:
+    "edit_sidebar_zen_compact_attach_auto_hide",
+  EDIT_SIDEBAR_ZEN_COMPACT_ATTACH_PANEL:
+    "edit_sidebar_zen_compact_attach_panel",
   EDIT_SIDEBAR_PINNED_GEOMETRY: "edit_sidebar_pinned_geometry",
   EDIT_SIDEBAR_FLOATING_GEOMETRY: "edit_sidebar_floating_geometry",
   RESET_SIDEBAR_FLOATING_POSITION: "reset_sidebar_floating_position",

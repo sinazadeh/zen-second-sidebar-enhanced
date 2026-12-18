@@ -24,6 +24,7 @@ export const SIDEBAR_SETTING_VALUES = {
   autoHideSidebarBehavior: ["inline", "overlay"],
   autoHideOverlayGap: ["off", ...SIDEBAR_SIZES],
   linkClickModifier: LINK_CLICK_MODIFIERS,
+  zenCompactAttachSide: ["same", "any"],
 };
 
 const DEFAULTS = new SidebarSettings({}).toObject();

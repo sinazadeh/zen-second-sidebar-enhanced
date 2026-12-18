@@ -68,6 +68,7 @@ The settings page's format follows the one [oom333/zen-tab-groups](https://githu
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | General                   | **Position** (left or right) • **Width** • **Allow window dragging**                                                                                                                                                     |
 | Visibility                | **Auto-hide sidebar** and its **Auto-hide behavior** (inline or overlay) • **Keep page gap at window edge** and adjustable **Overlay sidebar clearance** (Zen, with overlay) • **Hide web panel when sidebar is hidden** |
+| Zen compact mode          | **Attach to Zen's sidebar** • **Attach when on** (the same side, or either) • **Replace auto-hide while attached** • **Hide the open panel too** (see [Zen compact mode](#zen-compact-mode))                             |
 | Web panel                 | **Default floating panel offset** • **New panel position** (before or after the + button) • **New panels show in** (Zen: all spaces, or the current one) • **Show geometry hint** while moving or resizing               |
 | Web panel button          | **Middle-click action** (open in a background tab or unload) • **Container indicator** • **Tooltip** (off, title, URL, or both) • **Show full URL in tooltip**                                                           |
 | Web panel toolbar         | **Auto-hide back button** • **Auto-hide forward button**                                                                                                                                                                 |
@@ -90,6 +91,17 @@ Each web panel has its own settings in **Edit web panel** (right-click its butto
 | Hide elements     | **Hide toolbar** • **Hide sound icon** • **Hide notification badge**                                                                                                                                                              |
 
 With **Hide toolbar** enabled, the toolbar appears when you hover at the top of the panel. Turn off **Show hidden toolbar on hover** to keep it hidden in both floating and pinned mode.
+
+## Zen compact mode
+
+In Zen's compact mode, Zen hides its sidebar until you move the mouse to the edge of the window. By default this sidebar is attached to it: it hides and shows exactly with Zen's sidebar, appearing next to it over the page without moving the page. Moving the pointer from Zen's sidebar onto this one keeps both open, and so does an open menu of this sidebar. Settings under **Sidebar settings → Zen compact mode**:
+
+- **Attach to Zen's sidebar**: turn it off to keep this sidebar on screen in compact mode.
+- **Attach when on**: **Same side** (the default) follows Zen's sidebar only when both sidebars are on the same side of the window; **Either side** follows it wherever each one is.
+- **Replace auto-hide while attached**: while compact mode is on, Zen's sidebar decides when this one shows. Turn it off to let **Auto-hide sidebar** keep control of it.
+- **Hide the open panel too**: close the open web panel when the sidebar hides, and open it again when the sidebar shows. Off by default, so an open panel stays where it is.
+
+It does nothing in Firefox, or when Zen's compact mode only hides its toolbar.
 
 ## Spaces
 

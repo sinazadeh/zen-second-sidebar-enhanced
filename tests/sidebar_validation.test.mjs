@@ -25,3 +25,14 @@ test("sidebar setting validation checks fields, types and fixed choices", () => 
   assert.ok(isValidSidebarSettingValue("sidebarWidgetShortcut", "Ctrl+KeyB"));
   assert.ok(!isValidSidebarSettingValue("notASetting", true));
 });
+
+test("attaching to Zen's compact-mode sidebar is on by default, with fixed choices", () => {
+  const settings = new SidebarSettings({});
+  assert.equal(settings.zenCompactAttach, true);
+  assert.equal(settings.zenCompactAttachSide, "same");
+  assert.equal(settings.zenCompactAttachAutoHide, true);
+  assert.equal(settings.zenCompactAttachPanel, false);
+  assert.ok(isValidSidebarSettingValue("zenCompactAttachSide", "any"));
+  assert.ok(!isValidSidebarSettingValue("zenCompactAttachSide", "left"));
+  assert.ok(!isValidSidebarSettingValue("zenCompactAttach", "true"));
+});
