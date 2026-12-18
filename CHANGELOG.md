@@ -6,6 +6,22 @@ below (see `.github/workflows/release.yml`).
 
 ## [Unreleased]
 
+## [1.16.1] - 2026-12-18
+
+### Changed
+
+- On the settings page, **Replace auto-hide while attached** is dimmed unless
+  both attaching and **Auto-hide sidebar** are on, and the auto-hide and
+  **Hide web panel when sidebar is hidden** descriptions mention how they work
+  with attaching.
+
+### Fixed
+
+- Changing auto-hide or the sidebar's side while attached to Zen's compact-mode
+  sidebar no longer leaves this sidebar showing after Zen's has hidden.
+- With attaching on the right side and auto-hide set to overlay, the sidebar
+  sits at the window edge instead of being moved in by the overlay clearance.
+
 ## [1.16.0] - 2026-12-18
 
 ### Added

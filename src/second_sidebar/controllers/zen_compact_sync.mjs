@@ -76,12 +76,16 @@ export class ZenCompactSync {
         this.update();
       });
     }
-    // What decides whether to follow Zen's sidebar changes with these.
+    // What decides whether to follow Zen's sidebar changes with these, and
+    // applying them re-shows this sidebar: apply Zen's state again.
     for (const event of [
       SidebarEvents.EDIT_SIDEBAR_VISIBILITY,
       SidebarEvents.EDIT_SIDEBAR_POSITION,
     ]) {
-      listenEvent(event, () => this.update());
+      listenEvent(event, () => {
+        this.lastShown = null;
+        this.update();
+      });
     }
 
     // The sidebar's own popups hold Zen's sidebar open, as its main button

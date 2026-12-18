@@ -65,7 +65,7 @@ export const SETTINGS_PAGE_SECTIONS = [
       {
         field: "autoHideSidebar",
         title: "Auto-hide sidebar",
-        text: "Hide the sidebar until you move the mouse to the edge of the page where it sits.",
+        text: "Hide the sidebar until you move the mouse to the edge of the page where it sits. In Zen's compact mode, attaching to Zen's sidebar can take this over (see Zen compact mode).",
       },
       {
         field: "autoHideSidebarBehavior",
@@ -104,7 +104,7 @@ export const SETTINGS_PAGE_SECTIONS = [
       {
         field: "sidebarWidgetHideWebPanel",
         title: "Hide web panel when sidebar is hidden",
-        text: "Close the open panel when you hide the sidebar with its toolbar button.",
+        text: "Close the open panel when you hide the sidebar with its toolbar button. Not used while it's attached to Zen's sidebar in compact mode.",
         requires: [["autoHideSidebar", false]],
         requiresText: "Not used with auto-hide, which has no toolbar button.",
       },
@@ -135,10 +135,14 @@ export const SETTINGS_PAGE_SECTIONS = [
       {
         field: "zenCompactAttachAutoHide",
         title: "Replace auto-hide while attached",
-        text: "While compact mode is on, Zen's sidebar decides when this one shows. Turn it off to let Auto-hide sidebar keep control.",
+        text: "While compact mode is on, Zen's sidebar decides when this one shows, instead of the mouse edge. Turn it off to let Auto-hide sidebar keep control.",
         zenOnly: true,
-        requires: [["zenCompactAttach", true]],
-        requiresText: "Turn on attaching to Zen's sidebar.",
+        requires: [
+          ["zenCompactAttach", true],
+          ["autoHideSidebar", true],
+        ],
+        requiresText:
+          "Turn on attaching to Zen's sidebar and Auto-hide sidebar.",
       },
       {
         field: "zenCompactAttachPanel",

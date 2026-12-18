@@ -195,11 +195,11 @@ export const SIDEBAR_MAIN_CSS = `
       z-index: 9999;
     }
 
-    #sb2-wrapper[position="left"] #sb2-main[sb2-zen-attached] {
+    &[sb2-zen-floating] #sb2-wrapper[position="left"] #sb2-main[sb2-zen-attached] {
       left: 0;
     }
 
-    #sb2-wrapper[position="right"] #sb2-main[sb2-zen-attached] {
+    &[sb2-zen-floating] #sb2-wrapper[position="right"] #sb2-main[sb2-zen-attached] {
       right: 0;
     }
 
